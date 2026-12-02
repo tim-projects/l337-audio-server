@@ -17,6 +17,11 @@ on:
 jobs:
   release:
     name: Monthly official release
+    permissions:
+      # The called workflow's publish-release job needs write access to create
+      # the release and its tag. Reusable workflows cannot elevate the caller's
+      # permissions, so the caller must grant this explicitly.
+      contents: write
     uses: ./.github/workflows/build.yml
     with:
       # A scheduled run has no inputs, so it falls back to official.
