@@ -14,10 +14,12 @@ with the new version heading.
 ## [Unreleased]
 
 ### Fixed
-- CI: the monthly release workflow now grants the reusable build workflow
-  `contents: write` permission required by its publish job. GitHub previously
-  rejected both scheduled and manually triggered monthly runs at startup because
-  reusable workflows cannot elevate the caller's permissions.
+- CI: the monthly release workflow now starts successfully and builds every
+  requested target. The caller grants the reusable build workflow the
+  `contents: write` permission required by its publish job, and the build jobs
+  read their target from the reusable workflow's `inputs` context rather than the
+  dispatch-only event context. Publish failures are no longer masked by
+  `continue-on-error`.
 - CI: the Windows installer dry-run now authenticates its GitHub Releases API
   request when `GITHUB_TOKEN` is available, preventing shared runner IPs from
   failing the release workflow with an unauthenticated API rate-limit error.

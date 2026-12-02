@@ -133,7 +133,7 @@ jobs:
     runs-on: ubuntu-latest
     container: rust:1.99.1-bookworm
     needs: determine-version
-    if: ${{ github.event_name != 'workflow_dispatch' || github.event.inputs.target == 'all' || github.event.inputs.target == 'x86_64-linux-pipewire' || github.event.inputs.target == 'x86_64-linux-alsa' }}
+    if: ${{ github.event_name == 'pull_request' || inputs.target == 'all' || inputs.target == 'x86_64-linux-pipewire' || inputs.target == 'x86_64-linux-alsa' }}
     strategy:
       fail-fast: false
       matrix:
@@ -197,7 +197,7 @@ jobs:
     name: Build - x86_64-pc-windows-msvc
     runs-on: windows-latest
     needs: determine-version
-    if: ${{ github.event_name != 'workflow_dispatch' || github.event.inputs.target == 'all' || github.event.inputs.target == 'x86_64-pc-windows-msvc' }}
+    if: ${{ github.event_name == 'pull_request' || inputs.target == 'all' || inputs.target == 'x86_64-pc-windows-msvc' }}
     continue-on-error: true
     env:
       L337_VERSION: ${{ needs.determine-version.outputs.version }}
@@ -226,7 +226,7 @@ jobs:
     name: Build - x86_64-apple-darwin
     runs-on: macos-latest
     needs: determine-version
-    if: ${{ github.event_name != 'workflow_dispatch' || github.event.inputs.target == 'all' || github.event.inputs.target == 'x86_64-apple-darwin' }}
+    if: ${{ github.event_name == 'pull_request' || inputs.target == 'all' || inputs.target == 'x86_64-apple-darwin' }}
     continue-on-error: true
     env:
       L337_VERSION: ${{ needs.determine-version.outputs.version }}
@@ -256,7 +256,7 @@ jobs:
     runs-on: ubuntu-24.04-arm
     container: rust:1.99.1-bookworm
     needs: determine-version
-    if: ${{ github.event_name != 'workflow_dispatch' || github.event.inputs.target == 'all' || github.event.inputs.target == 'aarch64-linux-pipewire' || github.event.inputs.target == 'aarch64-linux-alsa' }}
+    if: ${{ github.event_name == 'pull_request' || inputs.target == 'all' || inputs.target == 'aarch64-linux-pipewire' || inputs.target == 'aarch64-linux-alsa' }}
     strategy:
       fail-fast: false
       matrix:
@@ -321,7 +321,7 @@ jobs:
     runs-on: ubuntu-24.04-arm
     container: rust:1.99.1-bookworm
     needs: determine-version
-    if: ${{ github.event_name != 'workflow_dispatch' || github.event.inputs.target == 'all' || github.event.inputs.target == 'armv7-linux-alsa' }}
+    if: ${{ github.event_name == 'pull_request' || inputs.target == 'all' || inputs.target == 'armv7-linux-alsa' }}
     env:
       L337_VERSION: ${{ needs.determine-version.outputs.version }}
       CARGO_TARGET_ARMV7_UNKNOWN_LINUX_GNUEABIHF_LINKER: arm-linux-gnueabihf-gcc
@@ -363,7 +363,7 @@ jobs:
     runs-on: ubuntu-24.04-arm
     container: rust:1.99.1-bookworm
     needs: determine-version
-    if: ${{ github.event_name != 'workflow_dispatch' || github.event.inputs.target == 'all' || github.event.inputs.target == 'riscv64-linux-alsa' }}
+    if: ${{ github.event_name == 'pull_request' || inputs.target == 'all' || inputs.target == 'riscv64-linux-alsa' }}
     env:
       L337_VERSION: ${{ needs.determine-version.outputs.version }}
       CARGO_TARGET_RISCV64GC_UNKNOWN_LINUX_GNU_LINKER: riscv64-linux-gnu-gcc
@@ -400,7 +400,7 @@ jobs:
     name: Build - aarch64-linux-android (${{ matrix.variant }})
     runs-on: ubuntu-latest
     needs: determine-version
-    if: ${{ github.event_name != 'workflow_dispatch' || github.event.inputs.target == 'all' || github.event.inputs.target == 'aarch64-linux-android' }}
+    if: ${{ github.event_name == 'pull_request' || inputs.target == 'all' || inputs.target == 'aarch64-linux-android' }}
     strategy:
       matrix:
         variant: [native, termux]
@@ -481,7 +481,7 @@ jobs:
     name: Build - aarch64-apple-darwin
     runs-on: macos-latest
     needs: determine-version
-    if: ${{ github.event_name != 'workflow_dispatch' || github.event.inputs.target == 'all' || github.event.inputs.target == 'aarch64-apple-darwin' }}
+    if: ${{ github.event_name == 'pull_request' || inputs.target == 'all' || inputs.target == 'aarch64-apple-darwin' }}
     continue-on-error: true
     env:
       L337_VERSION: ${{ needs.determine-version.outputs.version }}
@@ -511,7 +511,6 @@ jobs:
     runs-on: ubuntu-latest
     needs: [determine-version, build-linux, build-windows, build-macos, build-macos-arm64, build-linux-arm64, build-linux-arm32, build-linux-riscv64, build-android]
     if: ${{ github.event_name != 'pull_request' && always() }}
-    continue-on-error: true
     permissions:
       contents: write
     env:

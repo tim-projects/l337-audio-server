@@ -25,6 +25,6 @@ jobs:
     uses: ./.github/workflows/build.yml
     with:
       # A scheduled run has no inputs, so it falls back to official.
-      official: ${{ inputs.official || true }}
+      official: ${{ github.event_name == 'schedule' || inputs.official }}
       target: all
     secrets: inherit
